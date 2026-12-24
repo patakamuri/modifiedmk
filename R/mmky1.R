@@ -67,7 +67,12 @@ mmky1lag <-function(x) {
 
   # To test whether the data values are finite numbers and attempting to eliminate non-finite numbers
 
+  # Time index of each observation, kept so that Sen's slope uses the real
+  # spacing when non-finite values are removed
+  tt <- seq_along(x)
+
   if (any(is.finite(x) == FALSE)) {
+    tt <- tt[is.finite(x)]
     x[-c(which(is.finite(x) == FALSE))] -> x
     warning("The input vector contains non-finite numbers. An attempt was made to remove them")
   }
@@ -85,14 +90,14 @@ mmky1lag <-function(x) {
   for (i in 1:(n-1)) {
     for (j in (i+1):n) {
       k = k+1
-      V[k] = (x[j]-x[i])/(j-i)
+      V[k] = (x[j]-x[i])/(tt[j]-tt[i])
     }
   }
   median(V,na.rm=TRUE)->slp
 
   # Calculating trend-free series
 
-  t=1:length(x)
+  t=tt
   xn=(x[1:n])-((slp)*(t))
 
   # Calculating Mann-Kendall S statistic

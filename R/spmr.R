@@ -34,9 +34,6 @@ spear<-function(x) {
   #Z-tranformed Test Statistic value
   tsrc=NULL
 
-  # creating a sequential series whose length is equal to the input data
-  xi<-1:length(x)
-
   # To test whether the data is in vector format
 
   if (is.vector(x) == FALSE) {
@@ -57,8 +54,12 @@ spear<-function(x) {
     stop("Input vector must contain at least three values")
   }
 
-  #Calculating ranks of the data
-  yi<-as.integer(rank(x))
+  # creating a sequential series whose length is equal to the input data
+  # (after non-finite values are removed, so that it lines up with x)
+  xi<-1:n
+
+  #Calculating ranks of the data (mid-ranks for ties)
+  yi<-rank(x)
 
   # calculating Sx,Sy and Sxy
 
